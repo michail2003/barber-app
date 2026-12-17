@@ -55,6 +55,7 @@ const Shop_Reviews = require('./routes/Shop_Reviews');
 const instagramRoutes = require('./routes/Instagram');
 const User_Favourites = require('./routes/User_favourites')
 const Rewards = require('./routes/rewards');
+const Store = require('./routes/store');
 connectDB();
 
 app.use(cors({
@@ -78,6 +79,7 @@ app.use('/Shop-Reviews/', Shop_Reviews);
 app.use('/api/auth', instagramRoutes);
 app.use('/favourites',User_Favourites);
 app.use('/rewards', Rewards);
+app.use('/store', Store);
  
 server.listen(port, '0.0.0.0',() => {
   console.log(`Server is running on port ${port}`);

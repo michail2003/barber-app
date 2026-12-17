@@ -7,6 +7,7 @@ import TimePicker from '../../components/TimePicker';
 import Map from '../../components/Map';
 import ReviewsSection from '../../components/Reviews';
 import GallerySection from '../../components/InstagramGallery';
+import StoreSection from '../../components/StoreSection';
 import { Phone, CalendarPlus, ShoppingBag, Star, Images, } from 'lucide-react';
 
 const Barber_Shop = () => {
@@ -447,7 +448,7 @@ const Barber_Shop = () => {
             {/* section 2 (store) */}
             {currentSection === 2 &&
                 <div className="md:mx-20 p-4 md:p-8 rounded-2xl shadow-lg border border-indigo-200">
-
+                    <StoreSection shopId={Shop?._id} />
                 </div>
             }
 
