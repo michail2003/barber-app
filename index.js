@@ -2,11 +2,13 @@ const express = require('express');
 const cors = require('cors');
 const http = require('http')
 const { Server } = require('socket.io')
+const jwt = require('jsonwebtoken');
 require('dotenv').config();
 const app = express();
 const server = http.createServer(app)
 const port = process.env.PORT || 3000;
 const connectDB = require('./config/db');
+
 
 const io = new Server(server, {
   cors: {
@@ -16,12 +18,23 @@ const io = new Server(server, {
 });
 app.set('io', io);
 
-io.on('connection', (socket) => {
-  const { barberId } = socket.handshake.query
-  if (barberId) {
-    socket.join(`barber:${barberId}`)
-    console.log(`Barber ${barberId} joined their room`)
+io.use((socket, next) => {
+  try {
+    const user = jwt.verify(socket.handshake.auth.token, process.env.SECRET_KEY);
+    if (user.role !== 'barber' && user.role !== 'barber_admin') {
+      return next(new Error('Forbidden'));
+    }
+    socket.user = user;
+    next();
+  } catch (error) {
+    next(new Error('Unauthorized'));
   }
+});
+
+io.on('connection', (socket) => {
+  const barberId = socket.user.id
+  socket.join(`barber:${barberId}`)
+  console.log(`Barber ${barberId} joined their room`)
   socket.on('disconnect', () => {
     console.log(`Barber ${barberId} disconnected`)
   })
@@ -41,6 +54,7 @@ const Maps = require('./routes/Maps');
 const Shop_Reviews = require('./routes/Shop_Reviews');
 const instagramRoutes = require('./routes/Instagram');
 const User_Favourites = require('./routes/User_favourites')
+const Rewards = require('./routes/rewards');
 connectDB();
 
 app.use(cors({
@@ -63,7 +77,8 @@ app.use('/Maps/',Maps)
 app.use('/Shop-Reviews/', Shop_Reviews);
 app.use('/api/auth', instagramRoutes);
 app.use('/favourites',User_Favourites);
-
+app.use('/rewards', Rewards);
+ 
 server.listen(port, '0.0.0.0',() => {
   console.log(`Server is running on port ${port}`);
 });

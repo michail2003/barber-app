@@ -1,4 +1,4 @@
-import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ProtectedButton } from "./ProtectedButton";
 import { useState, useEffect } from "react";
 import FringoLogo from "../media/fringo-logo-transparent.png";
@@ -13,12 +13,12 @@ import {
     Menu,
     X,
     Plus,
-    Heart
+    Heart,
+    Gift
 } from 'lucide-react';
 import Favourites from '../Pages/Favourites';
 
 export function UserNav() {
-    const navigate = useNavigate();
     const location = useLocation();
 
     const [userId, setUserId] = useState(localStorage.getItem('token'));
@@ -30,7 +30,7 @@ export function UserNav() {
         localStorage.clear();
         setUserId(null);
         setMobileOpen(false);
-        navigate('/login/user');
+        window.location.href = '/login/user';
     };
 
     const isActive = (path) => location.pathname === path;
@@ -100,6 +100,19 @@ export function UserNav() {
                         className="w-5 h-5"
                         fill={isActive('/Favourites') ? 'currentColor' : 'none'}
                     />
+                </Link>
+
+                <Link
+                    to="/Rewards"
+                    className={`
+                        p-3 rounded-xl transition-all
+                        ${isActive('/Rewards')
+                            ? 'text-indigo-600 bg-indigo-50'
+                            : 'text-gray-500 hover:text-gray-900'
+                        }
+                    `}
+                >
+                    <Gift className="w-5 h-5" />
                 </Link>
 
                 {userId && (
@@ -246,6 +259,14 @@ export function UserNav() {
                             Favourites
                         </Link>
 
+                        <Link
+                            to="/Rewards"
+                            className={navStyle('/Rewards')}
+                        >
+                            <Gift className="w-4 h-4" />
+                            Rewards
+                        </Link>
+
                         {userId && (
                             <>
                                 <ProtectedButton roles={['barber', 'barber_admin']}>
@@ -303,6 +324,16 @@ export function UserNav() {
 
                     {/* Right Side */}
                     <div className="hidden md:flex items-center gap-4">
+
+                        <ProtectedButton roles={['admin']}>
+                            <Link
+                                to="/admin/rewards"
+                                className={navStyle('/admin/rewards')}
+                            >
+                                <Gift className="w-4 h-4" />
+                                Manage Rewards
+                            </Link>
+                        </ProtectedButton>
 
                         <ProtectedButton roles={['admin']}>
                             <Link
@@ -486,6 +517,16 @@ export function UserNav() {
                                         >
                                             <Settings className="w-4 h-4" />
                                             Edit Shop
+                                        </Link>
+                                    </ProtectedButton>
+
+                                    <ProtectedButton roles={['admin']}>
+                                        <Link
+                                            to="/admin/rewards"
+                                            className={navStyle('/admin/rewards')}
+                                        >
+                                            <Gift className="w-4 h-4" />
+                                            Manage Rewards
                                         </Link>
                                     </ProtectedButton>
 

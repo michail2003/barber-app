@@ -3,6 +3,7 @@ import { UserNav } from './components/UserNav';
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./Pages/Home";
 import Dashboard from "./Pages/Admin/Dashboard";
+import Manage_Rewards from "./Pages/Admin/Manage_Rewards";
 import BarberShop from "./Pages/Shop/Barber_Shop";
 import Barber from "./Pages/Shop/Barber";
 import StaffDetails from "./Pages/Shop/StaffDetails";
@@ -10,6 +11,7 @@ import Register from "./Pages/Register";
 import Login from "./Pages/Login"
 import Test from './Pages/Test'
 import Favourites from "./Pages/Favourites";
+import Rewards from "./Pages/Rewards";
 import ShopStats from "./Pages/Shop/ShopStats";
 import Reservations from "./Pages/Shop/Reservations";
 import Edit_Shop from "./Pages/Shop/Edit_Shop";
@@ -55,10 +57,18 @@ function App() {
 
         <Route path='/' element={<Home />} />
         <Route path='/Favourites' element={<Favourites />} />
+        <Route path='/Rewards' element={<Rewards />} />
 
         <Route path='/admin/dashboard' element={
           <ProtectedRoute allowedRoles={['admin']}>
             <Dashboard />
+          </ProtectedRoute>
+        }
+        />
+
+        <Route path='/admin/rewards' element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <Manage_Rewards />
           </ProtectedRoute>
         }
         />

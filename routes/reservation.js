@@ -8,7 +8,8 @@ const Barber = require('../models/barber');
 const { Reservation } = require('../models/Reservation');
 const { allowRoles, authMiddleware } = require('../middleware/auth_middleware');
 const User = require('../models/User');
-const format_services = require('../global_functions')
+const format_services = require('../global_functions');
+const { add_point_to_user } = require('../ponts_calc');
 
 function isOverlapping(start1, end1, start2, end2) {
   // Day.js handles the string-to-date conversion automatically here
@@ -115,6 +116,10 @@ router.post('/reserve', async (req, res) => {
       total_price: total_price,
       duration: duration,
     });
+    
+    if (reservation) {
+      add_point_to_user(userid);
+    }
 
     // 7️⃣ Link reservation to barber
     barber.reservations.push(reservation._id);

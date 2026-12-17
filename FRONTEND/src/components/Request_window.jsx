@@ -37,7 +37,7 @@ const Request_window = () => {
 
             // socket connection
             const socket = io('http://localhost:5000', {
-                query: { barberId: barberID }
+                auth: { token: localStorage.getItem('token') }
             });
 
             // listen for new requests
